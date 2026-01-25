@@ -80,7 +80,7 @@ a:hover {
     background: rgba(15, 21, 42, 0.9);
     border: 1px solid var(--border);
     border-radius: 32px;
-    padding: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(2.2rem, 5.5vw, 4rem);
     box-shadow: 0 30px 80px rgba(6, 10, 24, 0.55);
     backdrop-filter: blur(12px);
 }
@@ -154,19 +154,40 @@ h1 {
 }
 
 .meta-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 1.2rem 1.4rem;
     background: rgba(255, 255, 255, 0.05);
 }
 
-.meta-card .label {
+.card-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.card-icon svg {
     display: block;
-    font-size: 0.78rem;
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+}
+
+.card-text {
+    flex: 1;
+}
+
+.meta-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.2em;
     color: var(--muted);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
 }
 
 .meta-card p {
@@ -219,6 +240,14 @@ h1 {
 
 .icon > .label {
     display: none;
+}
+
+.icon-x::before {
+    content: '𝕏';
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
 }
 
 .social-links {
@@ -289,6 +318,17 @@ h1 {
         margin-left: auto;
         margin-right: auto;
         margin-top: 0.6rem;
+    }
+
+    .meta-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .card-text {
+        text-align: left;
+        width: 100%;
     }
 
     .button {
