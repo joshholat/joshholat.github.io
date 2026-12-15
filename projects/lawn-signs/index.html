@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Chicago lawn sign routes | Josh Holat</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="How I built a route planner for Susana Mendoza’s Chicago mayoral campaign that optimizes lawn sign deliveries around volunteers’ available time." />
+        <link rel="shortcut icon" type="image/x-icon" href="../../assets/favicon.ico" />
+        <link rel="stylesheet" href="../../assets/css/main.css" />
+    </head>
+    <body>
+        <div class="site-shell">
+            <main class="main-card story">
+                <nav aria-label="Breadcrumb">
+                    <a class="project-link" href="../../#projects"><span aria-hidden="true">←</span> Back</a>
+                </nav>
+                <article>
+                    <header>
+                        <p class="section-label">Chicago lawn sign routes</p>
+                        <h1>Making the most of volunteer time</h1>
+                        <p class="subtitle">I built a route planner for Susana Mendoza’s mayoral campaign in Chicago. It chooses which lawn signs each volunteer should deliver and in what order to minimize time on the road.</p>
+                    </header>
+                    <p>Say a volunteer has an hour. A campaign staffer can preview a five-stop route, check the estimated time, and add or remove stops before the volunteer heads out.</p>
+
+                    <fieldset class="route-demo">
+                        <legend>Where should the route end?</legend>
+                        <input type="radio" name="destination" id="lakeview" checked />
+                        <label for="lakeview">Lakeview</label>
+                        <input type="radio" name="destination" id="avondale" />
+                        <label for="avondale">Avondale</label>
+                        <img class="route-map lakeview" src="../../assets/projects/lakeview.svg" alt="From the same pickup at Western and Division, five stops lead northeast toward Lakeview." />
+                        <img class="route-map avondale" src="../../assets/projects/avondale.svg" alt="From the same pickup at Western and Division, five different stops lead northwest toward Avondale." />
+                        <p>Both examples start at the same pickup point and use fictional deliveries. The dotted line shows the last leg to the selected destination.</p>
+                    </fieldset>
+
+                    <h2>Choosing the most efficient route</h2>
+                    <p>The five houses closest to the pickup point might be in five different directions. A cluster of houses a little farther away can take less time to reach as a group.</p>
+                    <p>The planner considers all available requests together with the pickup point, the destination, and the maximum number of stops. It can then choose a set of deliveries that work well together and find an efficient order for them.</p>
+
+                    <p>I use PostGIS to store locations, OSRM to estimate driving times on Chicago streets, and VROOM to select and sequence the stops. The estimate also accounts for parking and putting up each sign.</p>
+
+                    <h2>What happens at pickup</h2>
+                    <p>Two staffers can plan routes at the same time. Previewing a route leaves those houses available. When someone confirms a route, the app checks that every stop is still available before assigning any of them.</p>
+                    <p>The driver gets a checklist on their phone. They can see where the sign goes (lawn, fence, or window), read any notes from the resident, and open the next stop in Apple Maps, Google Maps, or Waze.</p>
+                    <p>If a volunteer can’t finish their route, staff can release the remaining stops and bring them into the next round. The houses that already got signs stay off the list.</p>
+                    <footer>
+                        <a class="project-link" href="https://x.com/joshholat/status/2122714724596850734" target="_blank" rel="noopener noreferrer">See the 50-stop route I shared on X <span aria-hidden="true">↗</span></a>
+                        <a class="project-link" href="../../#projects">All projects <span aria-hidden="true">→</span></a>
+                    </footer>
+                </article>
+            </main>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M312 429L311 364 376 363 375 314 440 312 435 264 438 231 502 230 501 165 581 163" stroke="#17252b" stroke-width="16"/>
+    <path d="M312 429L311 364 376 363 375 314 440 312 435 264 438 231 502 230 501 165 581 163" stroke="#ffbe55" stroke-width="9"/>
+    <path d="M581 163L593 163 597 150 595 74" stroke="#ffe2a3" stroke-width="8" stroke-dasharray="3 13"/>
+  </g>
+  <g fill="#ffcb74" stroke="#182b30" stroke-width="4" font-family="Arial, sans-serif" font-weight="bold" font-size="23" text-anchor="middle">
+    <style>text { fill: #17252b; stroke: none }</style>
+    <circle cx="311" cy="380" r="19"/><text x="311" y="388">1</text>
+    <circle cx="375" cy="333" r="19"/><text x="375" y="341">2</text>
+    <circle cx="435" cy="264" r="19"/><text x="435" y="272">3</text>
+    <circle cx="502" cy="198" r="19"/><text x="502" y="206">4</text>
+    <circle cx="581" cy="163" r="19"/><text x="581" y="171">5</text>
+    <rect x="258" y="417" width="108" height="42" rx="9" fill="#fcf4dd"/>
+    <text x="312" y="446">Pickup</text>
+  </g>
+  <g transform="translate(595 74)">
+    <circle r="37" fill="#bce892" opacity=".24"/>
+    <circle r="26" stroke="#182b30" stroke-width="4" fill="#bce892"/>
+    <path d="M-9 13V-13H12L6-6 12 1H-9" stroke="#182b30" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#182b30"/>
+  </g>
+</svg>
