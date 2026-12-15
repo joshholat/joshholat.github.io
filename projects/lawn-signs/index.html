@@ -6,7 +6,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="How I built a route planner for Susana Mendoza’s Chicago mayoral campaign that optimizes lawn sign deliveries around volunteers’ available time." />
         <link rel="shortcut icon" type="image/x-icon" href="../../assets/favicon.ico" />
+        <script>
+            try {
+                if (localStorage.getItem('siteTheme') === 'neon') document.documentElement.dataset.theme = 'neon';
+            } catch {}
+        </script>
         <link rel="stylesheet" href="../../assets/css/main.css" />
+        <script defer src="../../assets/js/contours.js"></script>
     </head>
     <body>
         <div class="site-shell">

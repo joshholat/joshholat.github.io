@@ -6,7 +6,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Josh Holat is the co-founder and CTO of Cube and previously co-founded StageBloc. Explore his work in software, engineering leadership, and robotics." />
         <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script>
+            try {
+                if (localStorage.getItem('siteTheme') === 'neon') document.documentElement.dataset.theme = 'neon';
+            } catch {}
+        </script>
         <link rel="stylesheet" href="assets/css/main.css" />
+        <script defer src="assets/js/contours.js"></script>
     </head>
     <body>
         <div class="site-shell">
