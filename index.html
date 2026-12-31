@@ -60,6 +60,21 @@
                                 <p>I’m building a robot that makes Old Fashioneds. I design the mechanical parts, prototype the electronics, and write the firmware that controls each pour.</p>
                                 <span class="project-link">See how it’s coming together <span aria-hidden="true">↗</span></span>
                             </a>
+                            <a class="project" href="projects/lawn-signs/">
+                                <img class="project-image route-map" src="assets/projects/lakeview.svg" alt="An example delivery route across Chicago’s North Side" />
+                                <h4>Chicago lawn sign routes</h4>
+                                <p>I built a route planner for Susana Mendoza’s mayoral campaign. It optimizes lawn sign deliveries so volunteers spend less time driving between stops.</p>
+                                <span class="project-link">See how it works <span aria-hidden="true">→</span></span>
+                            </a>
+                            <a class="project" href="https://mischiefmutual.com/" target="_blank" rel="noopener noreferrer">
+                                <span class="project-image mischief-broadcast">
+                                    <img src="assets/projects/mischief-mutual.svg" alt="A hooded red pixel-art rat from the Mischief Mutual broadcast" />
+                                    <img class="mischief-logo" src="assets/projects/mischief-mutual-mark.svg" alt="" />
+                                </span>
+                                <h4>Mischief Mutual</h4>
+                                <p>A few friends and I share an office in Chicago. Mischief Mutual is our excuse to build things together for fun. The rats wrote our manifesto.</p>
+                                <span class="project-link">Visit Mischief Mutual <span aria-hidden="true">↗</span></span>
+                            </a>
                             <article class="project">
                                 <a class="project-image video-preview" href="assets/projects/gridley.mp4" aria-label="Play Gridley’s tilt-controlled maze demo (7 seconds, silent)">
                                     <img src="assets/projects/gridley.jpg" alt="Gridley running Grid Maze in the palm of my hand" />
@@ -69,12 +84,6 @@
                                 <p>I wanted to see what I could build on a puck with a round touchscreen. I used AI to write firmware for tilt-controlled games and a live sound visualizer.</p>
                                 <a class="project-link" href="https://github.com/joshholat/gridley-firmware" target="_blank" rel="noopener noreferrer">View firmware on GitHub <span aria-hidden="true">↗</span></a>
                             </article>
-                            <a class="project" href="projects/lawn-signs/">
-                                <img class="project-image route-map" src="assets/projects/lakeview.svg" alt="An example delivery route across Chicago’s North Side" />
-                                <h4>Chicago lawn sign routes</h4>
-                                <p>I built a route planner for Susana Mendoza’s mayoral campaign. It optimizes lawn sign deliveries so volunteers spend less time driving between stops.</p>
-                                <span class="project-link">See how it works <span aria-hidden="true">→</span></span>
-                            </a>
                         </div>
                     </section>
                 </section>
@@ -84,10 +93,10 @@
                     <div class="principle-grid">
                         <div class="principle">
                             <span class="principle-label">
-                                <i class="fa fa-users label-icon" aria-hidden="true"></i>
-                                Hire well, clear the path
+                                <i class="fa fa-compass label-icon" aria-hidden="true"></i>
+                                Lead with curiosity
                             </span>
-                            <p>I hire people whose judgment I trust. Once we agree on the goal, I give them room to make decisions and help clear whatever’s in the way.</p>
+                            <p>I love figuring out how things work and why. Sometimes that means taking something apart. Other times it means asking someone to walk me through their work.</p>
                         </div>
                         <div class="principle">
                             <span class="principle-label">
@@ -142,6 +151,21 @@
             <video controls muted playsinline preload="none" aria-label="I tilt Gridley to guide the puck through the maze until the display reads Grid cleared."></video>
         </dialog>
         <script>
+            const broadcast = document.querySelector('.mischief-broadcast');
+            const playBroadcast = () => broadcast.classList.add('on-air');
+            const stopBroadcast = () => broadcast.classList.remove('on-air');
+            broadcast.addEventListener('animationend', stopBroadcast);
+            broadcast.addEventListener('animationcancel', stopBroadcast);
+            broadcast.parentElement.addEventListener('pointerenter', playBroadcast);
+            broadcast.parentElement.addEventListener('focus', playBroadcast);
+
+            const observer = new IntersectionObserver(([entry]) => {
+                if (entry.intersectionRatio < 0.5) return;
+                playBroadcast();
+                observer.disconnect();
+            }, { threshold: 0.5 });
+            observer.observe(broadcast);
+
             const preview = document.querySelector('.video-preview');
             const demo = document.querySelector('#gridley-demo');
             const video = demo.querySelector('video');
